@@ -32,46 +32,47 @@ fun gestor(): Int {
             return nivel_actual
         }
     }
+}
 
-    fun gestionarIdle() {
-        if (fallo) {
-            estado_actual = Estados.Error
-            nivel_actual = -1   //numero de error
-            return
-        }
 
-        if (nivel_actual == 0 && (nivel_1 || nivel_destino == 1)) {
-            estado_actual = Estados.MovingUP
-        } else if (nivel_actual == 1 && (nivel_0 || nivel_destino == 0)) {
-            estado_actual = Estados.MovingDOWN
-        }
+fun gestionarIdle() {
+    if (fallo) {
+        estado_actual = Estados.Error
+        nivel_actual = -1   //numero de error
+        return
     }
 
-
-    fun gestionarMovingUp() {
-        if (fallo) {
-            estado_actual = Estados.Error
-            nivel_actual = -1
-            return
-        }
-        nivel_actual == 2
-        estado_actual = Estados.Idle
-        nivel_actual = 1
+    if (nivel_actual == 0 && (nivel_1 || nivel_destino == 1)) {
+        estado_actual = Estados.MovingUP
+    } else if (nivel_actual == 1 && (nivel_0 || nivel_destino == 0)) {
+        estado_actual = Estados.MovingDOWN
     }
+}
 
-    fun gestionarMovingDown() {
-        if (fallo) {
-            estado_actual = Estados.Error
-            nivel_actual = -1
-            return
-        }
-        nivel_actual == 2
-        estado_actual = Estados.Idle
-        nivel_actual = 0
-    }
 
-    fun gestionarError() {
+fun gestionarMovingUp() {
+    if (fallo) {
         estado_actual = Estados.Error
         nivel_actual = -1
+        return
     }
+    nivel_actual == 2
+    estado_actual = Estados.Idle
+    nivel_actual = 1
+}
+
+fun gestionarMovingDown() {
+    if (fallo) {
+        estado_actual = Estados.Error
+        nivel_actual = -1
+        return
+    }
+    nivel_actual == 2
+    estado_actual = Estados.Idle
+    nivel_actual = 0
+}
+
+fun gestionarError() {
+    estado_actual = Estados.Error
+    nivel_actual = -1
 }
