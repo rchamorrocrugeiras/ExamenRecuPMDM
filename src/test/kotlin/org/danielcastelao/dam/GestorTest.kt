@@ -87,6 +87,19 @@ class GestorTest {
     }
 
     @Test
+    fun `test completo MovingDOWN-Idle en nivel 0`() {
+        println("Test 7 completo MovingDOWN-Idle en nivel 0")
+        estado_actual = Estados.MovingDOWN
+        nivel_actual = 1
+
+        val resultado = gestor()
+
+        assertEquals(Estados.Idle, estado_actual)
+        assertEquals(0, resultado)
+        assertEquals(0, nivel_actual)
+    }
+
+    @Test
     fun `gestor establece el nivel de error cuando el estado es Error`() {
         estado_actual = Estados.Error
         nivel_actual = 5
