@@ -3,7 +3,7 @@ package org.danielcastelao.dam
 // nivel en el que se encuentra el ascensor
 var nivel_actual: Int = 0
 // estado actual del ascensor
-var estado_acual: Estados = Estados.Idle
+var estado_actual: Estados = Estados.Idle
 
 var nivel_destino : Int = 0
 var fallo : Boolean = false
@@ -18,22 +18,26 @@ fun gestor(): Int {
         is Estados.Idle -> {
             nivel_actual = 0
             return nivel_actual
+            gestionarIdle()
         }
         is Estados.MovingUP -> {
             nivel_actual = 2
             return nivel_actual
+            gestionarMovingUp()
         }
         is Estados.MovingDOWN -> {
             nivel_actual = 2
             return nivel_actual
+            gestionarMovingDown()
         }
         is Estados.Error -> {
             nivel_actual = -1
             return nivel_actual
+            gestionarError()
         }
     }
+    return nivel_actual
 }
-
 
 fun gestionarIdle() {
     if (fallo) {
@@ -49,7 +53,6 @@ fun gestionarIdle() {
     }
 }
 
-
 fun gestionarMovingUp() {
     if (fallo) {
         estado_actual = Estados.Error
@@ -57,6 +60,7 @@ fun gestionarMovingUp() {
         return
     }
     nivel_actual == 2
+    nivel_actual = 2
     estado_actual = Estados.Idle
     nivel_actual = 1
 }
@@ -68,6 +72,7 @@ fun gestionarMovingDown() {
         return
     }
     nivel_actual == 2
+    nivel_actual = 2
     estado_actual = Estados.Idle
     nivel_actual = 0
 }
@@ -77,10 +82,10 @@ fun gestionarError() {
     nivel_actual = -1
 }
 
-// to_string
-fun Estados.aTexto() : String {
+//to_string
+fun Estados.aTexto(): String {
     return when (this) {
-        is Estados.idle -> "Idle"
+        is Estados.Idle -> "Idle"
         is Estados.MovingUP -> "MovingUP"
         is Estados.MovingDOWN -> "MovingDOWN"
         is Estados.Error -> "Error"
