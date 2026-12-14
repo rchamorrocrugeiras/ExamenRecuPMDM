@@ -26,12 +26,15 @@ class GestorTest {
     }
 
     @Test
-    fun `gestor reinicia el nivel cuando el estado es Idle`() {
+    fun `test Idle-MovingUP por nivel_1`() {
+        println("Test 2 Idle-MovingUP por nivel_1")
         estado_actual = Estados.Idle
-        nivel_actual = 5
+        nivel_actual = 0
+        nivel_1 = true
 
-        assertEquals(0, gestor())
-        assertEquals(0, nivel_actual)
+        gestor()
+
+        assertEquals(Estados.MovingUP, estado_actual)
     }
 
     @Test
