@@ -1,15 +1,10 @@
 package org.danielcastelao.dam
 
-import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class GestorTest {
-    @AfterTest
-    fun restaurarEstado() {
-        estado_actual = Estados.Idle
-    }
     @BeforeTest
     fun setUp() {
         estado_actual = Estados.Idle
@@ -18,6 +13,16 @@ class GestorTest {
         fallo = false
         nivel_0 = false
         nivel_1 = false
+    }
+
+    @Test
+    fun `gestor establece el nivel de error cuando el estado es Error`() {
+        println("Test 1 Error")
+        estado_actual = Estados.Error
+        nivel_actual = 5
+
+        assertEquals(-1, gestor())
+        assertEquals(-1, nivel_actual)
     }
 
     @Test
