@@ -100,11 +100,15 @@ class GestorTest {
     }
 
     @Test
-    fun `gestor establece el nivel de error cuando el estado es Error`() {
-        estado_actual = Estados.Error
-        nivel_actual = 5
+    fun `test Idle-Error`() {
+        println("Test 8 Idle-Error")
+        estado_actual = Estados.Idle
+        fallo = true
 
-        assertEquals(-1, gestor())
+        val resultado = gestor()
+
+        assertEquals(Estados.Error, estado_actual)
+        assertEquals(-1, resultado)
         assertEquals(-1, nivel_actual)
     }
 }
