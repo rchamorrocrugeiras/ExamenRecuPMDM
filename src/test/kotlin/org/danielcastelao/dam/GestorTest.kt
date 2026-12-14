@@ -38,12 +38,28 @@ class GestorTest {
     }
 
     @Test
-    fun `gestor establece el nivel cuando el estado es MovingUP`() {
-        estado_actual = Estados.MovingUP
-        nivel_actual = 5
+    fun `test Idle-MovingUP por nivel_destino 1`() {
+        println("Test 3 Idle-MovingUP por nivel_destino 1")
+        estado_actual = Estados.Idle
+        nivel_actual = 0
+        nivel_destino = 1
 
-        assertEquals(2, gestor())
-        assertEquals(2, nivel_actual)
+        gestor()
+
+        assertEquals(Estados.MovingUP, estado_actual)
+    }
+
+    @Test
+    fun `test completo MovingUP-Idle en nivel 1`() {
+        println("Test 4 completo MovingUP-Idle en nivel 1")
+        estado_actual = Estados.MovingUP
+        nivel_actual = 0
+
+        val resultado = gestor()
+
+        assertEquals(Estados.Idle, estado_actual)
+        assertEquals(1, resultado)
+        assertEquals(1, nivel_actual)
     }
 
     @Test
